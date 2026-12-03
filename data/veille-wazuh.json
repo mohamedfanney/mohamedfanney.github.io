@@ -1,37 +1,45 @@
 {
   "topic": "Wazuh SIEM/XDR",
-  "generated_at": "2026-12-02T02:30:22.683129Z",
+  "generated_at": "2026-12-03T07:20:56.385388Z",
   "sources": [
     {
       "name": "Blog officiel Wazuh",
       "url": "https://wazuh.com/feed/",
-      "checked": "2026-12-02T02:30:22.683129Z",
+      "checked": "2026-12-03T07:20:56.385388Z",
       "status": "OK",
       "selected": "Actualités et fonctionnalités"
     },
     {
       "name": "Wazuh GitHub Releases",
       "url": "https://github.com/wazuh/wazuh/releases.atom",
-      "checked": "2026-12-02T02:30:22.683129Z",
+      "checked": "2026-12-03T07:20:56.385388Z",
       "status": "OK",
       "selected": "Versions et correctifs"
     },
     {
       "name": "CERT-FR – avis",
       "url": "https://www.cert.ssi.gouv.fr/avis/feed/",
-      "checked": "2026-12-02T02:30:22.683129Z",
+      "checked": "2026-12-03T07:20:56.385388Z",
       "status": "OK",
       "selected": "Avis liés à Wazuh"
     },
     {
       "name": "Wazuh GitHub Advisories",
       "url": "https://github.com/wazuh/wazuh/security/advisories",
-      "checked": "2026-12-02T02:30:22.683129Z",
+      "checked": "2026-12-03T07:20:56.385388Z",
       "status": "OK",
       "selected": "Vulnérabilités officielles"
     }
   ],
   "items": [
+    {
+      "title": "Wazuh v4.14.12 RC 1",
+      "description": "What's Changed Bump 4.14.12 branch by @wazuhci in #40914 Merge 4.14.11 into 4.14.12 by @TomasTurina in #41194 Compare FIM database path prefix searches byte for byte by @anromerom in #41248 Write IPv6 host-deny",
+      "source": "Wazuh GitHub Releases",
+      "link": "https://github.com/wazuh/wazuh/releases/tag/v4.14.12-rc1",
+      "published": "2026-12-02T09:36:38Z",
+      "category": "version"
+    },
     {
       "title": "Wazuh and iSecNG GmbH Announce Partnership to Strengthen SOC Services",
       "description": "San Jose, California, November 2026 – Wazuh, the leading open-source Security Information and Event Management (SIEM) and Extended Detection and Response (XDR) solution, announced a partnership with iSecNG GmbH",
