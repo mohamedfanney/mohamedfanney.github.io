@@ -1,37 +1,53 @@
 {
   "topic": "Wazuh SIEM/XDR",
-  "generated_at": "2026-12-04T07:55:59.858738Z",
+  "generated_at": "2026-12-04T20:50:44.514905Z",
   "sources": [
     {
       "name": "Blog officiel Wazuh",
       "url": "https://wazuh.com/feed/",
-      "checked": "2026-12-04T07:55:59.858738Z",
+      "checked": "2026-12-04T20:50:44.514905Z",
       "status": "OK",
       "selected": "Actualités et fonctionnalités"
     },
     {
       "name": "Wazuh GitHub Releases",
       "url": "https://github.com/wazuh/wazuh/releases.atom",
-      "checked": "2026-12-04T07:55:59.858738Z",
+      "checked": "2026-12-04T20:50:44.514905Z",
       "status": "OK",
       "selected": "Versions et correctifs"
     },
     {
       "name": "CERT-FR – avis",
       "url": "https://www.cert.ssi.gouv.fr/avis/feed/",
-      "checked": "2026-12-04T07:55:59.858738Z",
+      "checked": "2026-12-04T20:50:44.514905Z",
       "status": "OK",
       "selected": "Avis liés à Wazuh"
     },
     {
       "name": "Wazuh GitHub Advisories",
       "url": "https://github.com/wazuh/wazuh/security/advisories",
-      "checked": "2026-12-04T07:55:59.858738Z",
+      "checked": "2026-12-04T20:50:44.514905Z",
       "status": "OK",
       "selected": "Vulnérabilités officielles"
     }
   ],
   "items": [
+    {
+      "title": "Wazuh v4.10.6 RC 1",
+      "description": "What's Changed Bump version to 4.10.6 r41060 by @jotacarma90 in #39048 Backport fix for coverity findings in group validation paths to 4.10.6 by @rjcausarano in #39039 Migrate AWS Inspector wodle off the retire",
+      "source": "Wazuh GitHub Releases",
+      "link": "https://github.com/wazuh/wazuh/releases/tag/v4.10.6-rc1",
+      "published": "2026-12-04T16:26:48Z",
+      "category": "version"
+    },
+    {
+      "title": "v5.0.0-rc3",
+      "description": "[v5.0.0] Manager Added Issue Comment #37702 Added HTTPS communication between Wazuh agents and the manager: a new HTTPS transport, protocol, and control plane (connection, configuration, statistics, task dispat",
+      "source": "Wazuh GitHub Releases",
+      "link": "https://github.com/wazuh/wazuh/releases/tag/v5.0.0-rc3",
+      "published": "2026-12-04T09:48:58Z",
+      "category": "version"
+    },
     {
       "title": "Wazuh v4.14.12 RC 1",
       "description": "What's Changed Bump 4.14.12 branch by @wazuhci in #40914 Merge 4.14.11 into 4.14.12 by @TomasTurina in #41194 Compare FIM database path prefix searches byte for byte by @anromerom in #41248 Write IPv6 host-deny",
