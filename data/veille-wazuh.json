@@ -1,33 +1,33 @@
 {
   "topic": "Wazuh SIEM/XDR",
-  "generated_at": "2026-12-05T20:29:28.940934Z",
+  "generated_at": "2026-12-06T07:33:02.952012Z",
   "sources": [
     {
       "name": "Blog officiel Wazuh",
       "url": "https://wazuh.com/feed/",
-      "checked": "2026-12-05T20:29:28.940934Z",
+      "checked": "2026-12-06T07:33:02.952012Z",
       "status": "OK",
       "selected": "Actualités et fonctionnalités"
     },
     {
       "name": "Wazuh GitHub Releases",
       "url": "https://github.com/wazuh/wazuh/releases.atom",
-      "checked": "2026-12-05T20:29:28.940934Z",
+      "checked": "2026-12-06T07:33:02.952012Z",
       "status": "OK",
       "selected": "Versions et correctifs"
     },
     {
       "name": "CERT-FR – avis",
       "url": "https://www.cert.ssi.gouv.fr/avis/feed/",
-      "checked": "2026-12-05T20:29:28.940934Z",
+      "checked": "2026-12-06T07:33:02.952012Z",
       "status": "OK",
       "selected": "Avis liés à Wazuh"
     },
     {
       "name": "Wazuh GitHub Advisories",
       "url": "https://github.com/wazuh/wazuh/security/advisories",
-      "checked": "2026-12-05T20:29:28.940934Z",
-      "status": "Accès API non confirmé",
+      "checked": "2026-12-06T07:33:02.952012Z",
+      "status": "OK",
       "selected": "Vulnérabilités officielles"
     }
   ],
@@ -47,6 +47,14 @@
       "link": "https://github.com/wazuh/wazuh/releases/tag/v5.0.0-rc3",
       "published": "2026-12-04T09:48:58Z",
       "category": "version"
+    },
+    {
+      "title": "Detecting BYOVD attacks on Windows endpoints with Wazuh",
+      "description": "Bring Your Own Vulnerable Driver (BYOVD) is an attack technique that exploits vulnerabilities in legitimate drivers. In BYOVD attacks, attackers abuse vulnerable kernel-mode drivers to execute code with kernel-",
+      "source": "Blog officiel Wazuh",
+      "link": "https://wazuh.com/blog/detecting-byovd-attacks-on-windows-endpoints-with-wazuh/",
+      "published": "2026-12-03T11:52:51Z",
+      "category": "security"
     },
     {
       "title": "Wazuh v4.14.12 RC 1",
