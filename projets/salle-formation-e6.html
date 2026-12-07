@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Salle de formation E6 — Projet Debian 13 | Mohamed Hemamda</title>
-<meta name="description" content="Documentation du projet Salle de formation E6 : infrastructure virtualisée Debian 13, réseau VMware, DHCP, DNS, LDAP, Samba, intranet GLPI et supervision Bash.">
+<meta name="description" content="Documentation du projet Salle de formation E6 : infrastructure virtualisée Debian 13, migration VMware vers Proxmox, DHCP, DNS, LDAP, Samba, intranet GLPI et supervision Bash.">
 <style>
 :root{color-scheme:dark;--bg:#090b12;--surface:#10141f;--line:#293243;--text:#f1f5fa;--sub:#adb8c9;--blue:#38bdf8;--violet:#a855f7;}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 Inter,system-ui,-apple-system,Arial,sans-serif}
@@ -22,6 +22,7 @@ pre{overflow-x:auto;padding:17px;border-radius:10px;background:#060912;color:#c6
 .good{border-left:3px solid #38bdf8;padding:15px 20px;background:rgba(56,189,248,.05)}
 .foot{font-size:13px;color:var(--sub)}
 @media(max-width:700px){.cols{grid-template-columns:1fr}th,td{padding:8px;font-size:12px}header{padding:15px}}
+@media print{:root{color-scheme:light;--bg:white;--surface:#f6f7fa;--line:#cbd5e1;--text:#111827;--sub:#374151;--blue:#075985;--violet:#6d28d9}header,button,dialog{display:none!important}.card,tr{break-inside:avoid}.alert{color:#854d0e}.pill{color:#075985;background:#edf4fa}a{color:#075985}pre{background:#f1f5f9;color:#111827}}
 </style>
 <link rel="stylesheet" href="../assets/document-popup.css"><script defer src="../assets/document-popup.js"></script>
 </head>
@@ -30,17 +31,17 @@ pre{overflow-x:auto;padding:17px;border-radius:10px;background:#060912;color:#c6
 <main>
 <div class="hero"><span class="pill">Projet de formation · 2e année · E6 SISR</span>
 <h1>Infrastructure réseau d’une salle de formation sous Debian 13</h1>
-<p class="lead">Virtualisation sur VMware Workstation d'une infrastructure centralisée : adressage DHCP, résolution DNS, annuaire OpenLDAP, partages Samba, intranet GLPI et supervision Bash/cron.</p>
-<p>Documentation initiale du <strong>19 octobre 2026</strong>, complétée par un support E6 avec tests du <strong>8 novembre 2026</strong> et variante de sauvegarde · Projet de laboratoire <strong>madrid.local</strong>.</p>
-</div>
+<p class="lead">Déploiement initial sous VMware Workstation puis migration vers Proxmox VE de deux VM Debian 13 : DHCP, DNS, annuaire OpenLDAP, Samba, intranet GLPI, supervision Bash/cron et sauvegarde automatisée.</p>
+<p>Documentation initiale du <strong>19 octobre 2026</strong>, complétée par un support E6 avec tests du <strong>8 novembre 2026</strong> et variante de sauvegarde · Projet de laboratoire <strong>madrid.local</strong> · Migration et recette du 6 décembre 2026.</p>
+<p><button type="button" onclick="window.print()" style="background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit">Imprimer la fiche / Enregistrer en PDF</button></p></div>
 <section><h2>1. Cahier des charges et environnement</h2>
 <div class="cols">
 <div class="card"><span class="label">Niveau 1 · Socle réseau</span><h3>Connectivité, DHCP et DNS</h3><p>Deux machines Debian 13 minimalistes sur un réseau VMware VMnet2 NAT, avec DHCP VMware désactivé. Adressage des clients assuré par le serveur interne.</p></div>
 <div class="card"><span class="label">Niveau 2 · Services centralisés</span><h3>LDAP, Samba et intranet</h3><p>Comptes utilisateurs et groupes dans OpenLDAP, partages différenciés étudiants/professeurs, page Apache et GLPI.</p></div>
-<div class="card"><span class="label">Niveau 3 · Exploitation</span><h3>Supervision et simulation de pannes</h3><p>Script shell vérifiant cinq services toutes les cinq minutes. La documentation décrit aussi des tests d'arrêt et de restauration DHCP/DNS.</p></div>
+<div class="card"><span class="label">Niveau 3 · Exploitation</span><h3>Supervision et simulation de pannes</h3><p>Script shell vérifiant cinq services toutes les cinq minutes. La documentation décrit aussi un arrêt volontaire du DHCP et une erreur simulée dans une copie de zone DNS.</p></div>
 <div class="card"><span class="label">Environnement</span><h3>VMware Workstation / Windows 11</h3><p>Deux VM Debian 13 sans interface graphique : un serveur SRV-INFRA et un poste CLIENT-01 pour les tests réseau et applicatifs.</p></div></div>
 </section>
-<section><h2>2. Architecture et adressage de test</h2>
+<section><h2>2. Architecture initiale sous VMware (historique)</h2>
 <table><thead><tr><th>Équipement</th><th>IP / réseau</th><th>Fonction</th></tr></thead><tbody>
 <tr><td>VMnet2</td><td>192.168.198.0/24</td><td>Réseau NAT privé du laboratoire</td></tr>
 <tr><td>Passerelle VMware</td><td>192.168.198.2</td><td>Accès extérieur par NAT</td></tr>
@@ -77,12 +78,29 @@ pre{overflow-x:auto;padding:17px;border-radius:10px;background:#060912;color:#c6
 </div>
 <div class="alert"><strong>Limites de la variante :</strong> les archives sont stockées sur la même VM que les données. Ce test n’est pas une stratégie de sauvegarde hors site. Une copie externe et des contrôles réguliers de restauration seraient nécessaires en exploitation.</div>
 </section>
-<section><h2>6. Captures et preuves à compléter</h2>
+<section><h2>6. Migration vers Proxmox et isolation réseau</h2>
+<p>Objectif : centraliser les deux réalisations E6 sur le même hôte Proxmox sans mélanger les réseaux. Les deux VM ont été exportées depuis VMware et importées avec <code>qm importovf</code>. Le plan d’adressage interne a été conservé ; la passerelle NAT VMware a été remplacée par une interface dédiée de pfSense.</p>
+<div class="cols"><div class="card"><span class="label">VM 200 · Serveur</span><h3>SRV-INFRA</h3><p>Debian 13 · 1 vCPU · 1 Gio RAM · disque virtuel 10 Gio · adresse fixe 192.168.198.10.</p></div><div class="card"><span class="label">VM 201 · Client</span><h3>CLIENT-01</h3><p>Debian 13 · 1 vCPU · 512 Mio RAM · disque virtuel 5 Gio · bail DHCP observé : 192.168.198.103.</p></div></div>
+<div class="good" style="margin:18px 0"><strong>Schéma logique actuel</strong><p style="text-align:center">Internet → pfSense → interface SALLETP / vmbr2 (192.168.198.0/24)<br>↙ SRV-INFRA (DHCP/DNS/LDAP/Samba/Web) &nbsp; · &nbsp; CLIENT-01 ↘</p><p>Passerelle interne : 192.168.198.2. Le réseau SALLETP est isolé des VLAN du <a href="mise-en-conformite-e6.html">projet 1</a>.</p></div>
+<div class="cols"><div class="card"><h3>Incident de migration</h3><p>Le nom de l’interface réseau Debian est passé de <code>ens33</code> à <code>ens18</code>. Correction de la configuration réseau et de l’interface d’écoute du serveur DHCP, puis redémarrage et validation des services.</p></div><div class="card"><h3>Filtrage réseau</h3><p>pfSense autorise les flux Internet nécessaires (DNS depuis le serveur, HTTP et HTTPS) et bloque l’accès aux réseaux protégés. Des tests dans les deux sens confirment l’isolation sur les flux vérifiés.</p></div></div>
+<h3>Recette après migration — 6 décembre 2026</h3>
+<div style="overflow-x:auto"><table><thead><tr><th>Test</th><th>Résultat</th></tr></thead><tbody>
+<tr><td>DHCP / DNS</td><td>Bail .103 obtenu, ping serveur sans perte, résolutions directe et inverse validées.</td></tr>
+<tr><td>Services</td><td>9 services actifs : isc-dhcp-server, named, slapd, smbd, nmbd, apache2, mariadb, cron, ssh.</td></tr>
+<tr><td>LDAP / Samba</td><td>Comptes et groupes présents, accès administrateur LDAP vérifié ; accès Samba par groupe et refus des accès croisés testés.</td></tr>
+<tr><td>Web</td><td>Intranet et GLPI répondent en HTTP ; connexion au tableau de bord GLPI à revérifier après migration.</td></tr>
+<tr><td>Internet et isolation</td><td>Accès HTTP/HTTPS externe validé ; accès aux services protégés bloqué dans les deux sens sur les tests effectués.</td></tr>
+<tr><td>Supervision</td><td>Journaux des scripts cron : cinq services à OK au dernier contrôle.</td></tr>
+<tr><td>Sauvegardes</td><td>Archives et planification retrouvées après migration. La restauration du fichier TEST_E6.txt et la purge avaient été validées sous VMware le 9 novembre ; exécution récente et restauration locale sous Proxmox à vérifier.</td></tr>
+<tr><td>PBS</td><td>Solution de sauvegarde des VM déclarée opérationnelle le 7 décembre ; résultat d’une restauration complète de VM à documenter.</td></tr>
+</tbody></table></div>
+</section>
+<section><h2>7. Captures et preuves</h2>
 <div class="alert"><strong>Mise à jour des preuves :</strong> le support E6 complémentaire contient des captures pour le DHCP, le DNS, LDAP, Samba, le tableau de bord GLPI, les journaux de supervision et les essais de sauvegarde, restauration, planification et purge. Certaines diapositives d’incidents décrivent des résultats dans leurs notes sans image intégrée ; les captures détaillées et les fichiers de configuration restent à réunir si le jury les demande. Les captures du PowerPoint n’ont pas encore été publiées séparément sur ce site.</div>
 <p>Pour le jury : ajouter les captures et préciser le rôle individuel dans le projet. Vérifier notamment les conditions de sécurité de l'annuaire et le choix de désactivation DNSSEC dans l'environnement de test.</p>
 </section>
-<section><h2>7. Correspondance avec le BTS SIO</h2><div class="good">Ce projet contribue notamment aux activités de gestion du patrimoine, de traitement d'incidents, de conduite de projet et de mise à disposition de services informatiques. Il peut nourrir une réalisation technique E6 SISR, mais le dossier officiel E6 et la conformité de l'environnement doivent être validés avec le formateur.</div></section>
-</main><footer class="foot"><a href="../#projects">← Retour au portfolio</a> · Projet de formation sous Debian 13 · Documentation initiale du 19/10/2026 et support E6 complémentaire</footer>
+<section><h2>8. Correspondance avec le BTS SIO</h2><div class="good">Ce projet contribue notamment aux activités de gestion du patrimoine, de traitement d'incidents, de conduite de projet et de mise à disposition de services informatiques. Il peut nourrir une réalisation technique E6 SISR, mais le dossier officiel E6 et la conformité de l'environnement doivent être validés avec le formateur.</div></section>
+</main><footer class="foot"><a href="../#projects">← Retour au portfolio</a> · Projet de formation sous Debian 13 · Documentation initiale et variante VMware · Mise à jour Proxmox du 7/12/2026</footer>
 
 <dialog id="documentDialog" class="doc-modal" aria-labelledby="documentDialogTitle">
 <div class="doc-modal__panel">
