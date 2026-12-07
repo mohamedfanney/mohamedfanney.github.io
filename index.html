@@ -333,7 +333,7 @@
       <h2 data-i18n="about.h2">Une administration <span class="hl">fiable, sécurisée</span>, opérationnelle</h2>
     </div>
     <div class="stats">
-      <div class="statcard"><div class="num">5</div><div class="label" data-i18n="stat.projects">Projets réalisés</div></div>
+      <div class="statcard"><div class="num">6</div><div class="label" data-i18n="stat.projects">Projets réalisés</div></div>
       <div class="statcard"><div class="num">1</div><div class="label" data-i18n="stat.cert">Certification PIX</div></div>
       <div class="statcard"><div class="num">5</div><div class="label" data-i18n="stat.skills">Domaines de compétences</div></div>
       <div class="statcard"><div class="num">SISR</div><div class="label">BTS SIO · 2025–2027</div></div>
@@ -399,7 +399,7 @@
       <div class="skillcat">
         <h3 data-i18n="skillcat.1">Systèmes & Support</h3>
         <div class="tags">
-          <span class="tag">Windows 10/11</span><span class="tag">Microsoft 365</span>
+          <span class="tag">Windows 10/11</span><span class="tag">Microsoft 365</span><span class="tag">Windows Server</span><span class="tag">Debian</span><span class="tag">GLPI</span><span class="tag">Zabbix</span><span class="tag">Ansible</span>
           <span class="tag" data-i18n="tag.supportinfo">Support informatique</span><span class="tag" data-i18n="tag.maintinfo">Maintenance informatique</span>
         </div>
       </div>
@@ -412,13 +412,13 @@
       <div class="skillcat">
         <h3 data-i18n="skillcat.3">Virtualisation</h3>
         <div class="tags">
-          <span class="tag">VMware</span><span class="tag">VirtualBox</span>
+          <span class="tag">VMware</span><span class="tag">VirtualBox</span><span class="tag">Proxmox VE</span><span class="tag">Proxmox Backup Server</span>
         </div>
       </div>
       <div class="skillcat">
         <h3 data-i18n="skillcat.4">Sécurité</h3>
         <div class="tags">
-          <span class="tag">Active Directory</span><span class="tag" data-i18n="tag.cybernotions">Cybersécurité (notions)</span>
+          <span class="tag">Active Directory</span><span class="tag">pfSense</span><span class="tag">Suricata</span><span class="tag" data-i18n="tag.cybernotions">Cybersécurité (notions)</span>
         </div>
       </div>
     </div>
@@ -527,16 +527,20 @@
         <a class="project-open" href="projets/glpi-debian12.html" data-document-popup data-document-title="GLPI 11 sur Debian 12" aria-label="Voir le projet GLPI en fenêtre pop-up"><span aria-hidden="true">▣</span> Voir le projet</a>
       </div>
       <div class="projectcard">
-        <span class="cat" data-i18n="proj4.cat">Infrastructure · 2e année</span>
-        <h3 data-i18n="proj4.title">Salle de formation E6 – infrastructure Debian 13</h3>
-        <p data-i18n="proj4.desc">Mise en place de deux VM Debian 13 : DHCP, DNS BIND9, LDAP, partages Samba, Apache/GLPI, supervision Bash/cron et variante E6 de sauvegarde automatisée avec test de restauration.</p>
-        <ul class="steps" data-i18n="proj4.steps">
-          <li>Plan d'adressage du domaine de test madrid.local sous VMware VMnet2</li>
-          <li>Services centralisés : DHCP, DNS, utilisateurs LDAP et partages par groupe</li>
-          <li>Tests de validation, diagnostic d'incidents et supervision automatisée</li>
-        </ul>
-        <div class="tags"><span class="tag">Debian 13</span><span class="tag">VMware</span><span class="tag">BIND9</span><span class="tag">OpenLDAP</span><span class="tag">Samba</span><span class="tag">GLPI</span><span class="tag">Bash</span><span class="tag">Sauvegarde tar.gz</span></div>
-        <a class="project-open" href="projets/salle-formation-e6.html" data-document-popup data-document-title="Salle de formation Debian 13" data-i18n="proj.open" aria-label="Voir Salle de formation Debian 13 en fenêtre pop-up"><span aria-hidden="true">▣</span> Voir le projet</a>
+        <span class="cat" data-i18n="proj4.cat">Infrastructure · E6 · 2e année</span>
+        <h3 data-i18n="proj4.title">Salle de formation E6 — VMware vers Proxmox</h3>
+        <p data-i18n="proj4.desc">Déploiement de deux VM Debian 13 : DHCP, BIND9, OpenLDAP, Samba, Apache/GLPI et supervision Bash/cron. Sauvegarde avec restauration testée sous VMware, puis migration et recette sous Proxmox.</p>
+        <ul class="steps" data-i18n="proj4.steps"><li>Installation initiale sous VMware et sauvegarde automatisée avec rétention de sept jours</li><li>Migration des deux VM vers Proxmox, correction des interfaces réseau et validation des services</li><li>Isolation sur un réseau dédié pfSense ; tests des droits, du DNS et de la connectivité</li></ul>
+        <div class="tags"><span class="tag">Debian 13</span><span class="tag">VMware</span><span class="tag">Proxmox VE</span><span class="tag">pfSense</span><span class="tag">BIND9</span><span class="tag">OpenLDAP</span><span class="tag">Samba</span><span class="tag">GLPI</span><span class="tag">Bash / cron</span></div>
+        <a class="project-open" href="projets/salle-formation-e6.html" data-document-popup data-document-title="Salle de formation E6 — VMware vers Proxmox" data-i18n="proj.open" aria-label="Voir Salle de formation E6 — VMware vers Proxmox en fenêtre pop-up"><span aria-hidden="true">▣</span> Voir le projet</a>
+      </div>
+      <div class="projectcard">
+        <span class="cat" data-i18n="proj5.cat">Infrastructure · Sécurité · E6</span>
+        <h3 data-i18n="proj5.title">Mise en conformité de la plateforme d’examen</h3>
+        <p data-i18n="proj5.desc">Infrastructure de 11 VM sur Proxmox : segmentation VLAN, Active Directory, services collaboratifs, supervision, haute disponibilité applicative et sauvegardes PBS.</p>
+        <ul class="steps" data-i18n="proj5.steps"><li>Quatre VLAN et règles pfSense, accès selon le moindre privilège</li><li>AD DS, GPO, GLPI, Nextcloud, Zabbix et automatisation Ansible</li><li>Bascule VIP HAProxy/Keepalived testée ; PBS opérationnel, restauration de VM à documenter</li></ul>
+        <div class="tags"><span class="tag">Proxmox VE</span><span class="tag">pfSense</span><span class="tag">Active Directory</span><span class="tag">VLAN</span><span class="tag">Nextcloud</span><span class="tag">GLPI</span><span class="tag">Zabbix</span><span class="tag">HAProxy</span><span class="tag">Keepalived</span><span class="tag">Ansible</span><span class="tag">PBS</span></div>
+        <a class="project-open" href="projets/mise-en-conformite-e6.html" data-document-popup data-document-title="Mise en conformité de la plateforme d’examen" data-i18n="proj.open" aria-label="Voir Mise en conformité de la plateforme d’examen en fenêtre pop-up"><span aria-hidden="true">▣</span> Voir le projet</a>
       </div>
     </div>
   </section>
@@ -726,7 +730,8 @@ const i18n = {
     'veille.sub':"Dans le cadre du BTS SIO SISR, je suis les versions, correctifs et vulnérabilités de Wazuh. Les publications sont indexées depuis des sources officielles et consultables par recherche.",
     'veille.loading':'Chargement des articles RSS…','veille.all':'Toutes','veille.breach':'Fuites de données','veille.attack':'Cyberattaques','veille.vuln':'Vulnérabilités','veille.sources':'Sources RSS :','veille.more':'Afficher davantage d’articles','veille.note':"Méthode de veille : consultation de plusieurs sources, classement par thématique, affichage de la date et renvoi vers l'article original. La publication des titres ne remplace pas une analyse personnelle des informations.",
 'cert.kicker':'CERTIFICATIONS','cert.h2':'Des compétences <span class="hl">validées</span>','cert.view':'Voir le PDF ↗','cert.popup':'▣ Consulter en pop-up','cert.download':'↓ Télécharger le document PDF',
-    'proj4.cat':'Infrastructure · 2e année','proj4.title':'Salle de formation E6 – infrastructure Debian 13','proj4.desc':"Mise en place d'un environnement virtualisé avec deux VM Debian 13, DHCP, DNS BIND9, annuaire LDAP, partages Samba, intranet Apache/GLPI et supervision Bash/cron.",'proj4.steps':"<li>Plan d'adressage du domaine de test madrid.local sous VMware VMnet2</li><li>Services centralisés : DHCP, DNS, utilisateurs LDAP et partages par groupe</li><li>Tests de validation, diagnostic d'incidents et supervision automatisée</li>",'proj4.view':'Consulter la fiche technique (HTML) ↗',
+    'proj4.cat':"Infrastructure · E6 · 2e année",'proj4.title':"Salle de formation E6 — VMware vers Proxmox",'proj4.desc':"Déploiement de deux VM Debian 13 : DHCP, BIND9, OpenLDAP, Samba, Apache/GLPI et supervision Bash/cron. Sauvegarde avec restauration testée sous VMware, puis migration et recette sous Proxmox.",'proj4.steps':"<li>Installation initiale sous VMware et sauvegarde automatisée avec rétention de sept jours</li><li>Migration des deux VM vers Proxmox, correction des interfaces réseau et validation des services</li><li>Isolation sur un réseau dédié pfSense ; tests des droits, du DNS et de la connectivité</li>",'proj4.view':"Consulter la fiche technique (HTML) ↗",
+    'proj5.cat':"Infrastructure · Sécurité · E6",'proj5.title':"Mise en conformité de la plateforme d’examen",'proj5.desc':"Infrastructure de 11 VM sur Proxmox : segmentation VLAN, Active Directory, services collaboratifs, supervision, haute disponibilité applicative et sauvegardes PBS.",'proj5.steps':"<li>Quatre VLAN et règles pfSense, accès selon le moindre privilège</li><li>AD DS, GPO, GLPI, Nextcloud, Zabbix et automatisation Ansible</li><li>Bascule VIP HAProxy/Keepalived testée ; PBS opérationnel, restauration de VM à documenter</li>",
     'proj.kicker':'PROJETS','proj.h2':'Des infrastructures <span class="hl">montées de A à Z</span>','proj.open':'Voir le projet',
     'proj1.cat':'Infrastructure','proj1.title':'Déploiement Active Directory — domaine esup.local',
     'proj1.desc':"Mise en place complète d'un contrôleur de domaine Windows Server, de la VM jusqu'à la politique de sécurité : création du domaine, gestion des utilisateurs et groupes par import PowerShell, GPO de sécurité et plan d'audit.",
@@ -777,7 +782,8 @@ const i18n = {
     'veille.sub':"As part of my BTS SIO SISR studies, I track Wazuh releases, fixes and vulnerabilities through indexed official publications.",
     'veille.loading':'Loading RSS articles…','veille.all':'All','veille.breach':'Data breaches','veille.attack':'Cyberattacks','veille.vuln':'Vulnerabilities','veille.sources':'RSS sources:','veille.more':'Show more articles','veille.note':"Monitoring method: multiple sources, thematic classification, publication dates, and links to original articles. Republishing headlines is not a substitute for a personal analysis.",
 'cert.kicker':'CERTIFICATIONS','cert.h2':'Validated <span class="hl">skills</span>','cert.view':'View PDF ↗','cert.popup':'▣ View in pop-up','cert.download':'↓ Download the PDF',
-    'proj4.cat':'Infrastructure · 2nd year','proj4.title':'Training room E6 – Debian 13 infrastructure','proj4.desc':'Virtualized infrastructure with two Debian 13 VMs, DHCP, BIND9 DNS, LDAP, Samba file shares, Apache/GLPI intranet and Bash/cron monitoring.','proj4.steps':'<li>VMware VMnet2 lab network, madrid.local domain</li><li>Centralized DHCP, DNS, LDAP accounts and permissioned shares</li><li>Validation tests, troubleshooting and automated monitoring</li>','proj4.view':'Read the technical case study (HTML) ↗',
+    'proj4.cat':"Infrastructure · E6 · 2nd year",'proj4.title':"E6 training room — VMware to Proxmox",'proj4.desc':"Deployment of two Debian 13 VMs: DHCP, BIND9, OpenLDAP, Samba, Apache/GLPI and Bash/cron monitoring. Backup restoration tested on VMware, then migration and validation on Proxmox.",'proj4.steps':"<li>Initial VMware setup and automated backups with seven-day retention</li><li>Migration to Proxmox, network interface fixes and service validation</li><li>Dedicated pfSense network; permission, DNS and connectivity tests</li>",'proj4.view':"Read the technical case study (HTML) ↗",
+    'proj5.cat':"Infrastructure · Security · E6",'proj5.title':"Exam platform compliance and modernization",'proj5.desc':"11 VMs on Proxmox: VLAN segmentation, Active Directory, collaboration services, monitoring, application-level high availability and PBS backups.",'proj5.steps':"<li>Four VLANs and pfSense rules, least-privilege access</li><li>AD DS, GPOs, GLPI, Nextcloud, Zabbix and Ansible automation</li><li>HAProxy/Keepalived VIP failover tested; PBS operational, VM restoration evidence pending</li>",
     'proj.kicker':'PROJECTS','proj.h2':'Infrastructure <span class="hl">built from scratch</span>','proj.open':'View project',
     'proj1.cat':'Infrastructure','proj1.title':'Active Directory deployment — esup.local domain',
     'proj1.desc':"Full setup of a Windows Server domain controller, from the VM to the security policy: domain creation, user and group management via PowerShell import, security GPOs and an audit plan.",
