@@ -1,37 +1,157 @@
 {
   "topic": "Wazuh SIEM/XDR",
-  "generated_at": "2026-12-08T18:26:31.621797Z",
+  "generated_at": "2026-12-09T11:22:23.248594Z",
   "sources": [
     {
       "name": "Blog officiel Wazuh",
       "url": "https://wazuh.com/feed/",
-      "checked": "2026-12-08T18:26:31.621797Z",
+      "checked": "2026-12-09T11:22:23.248594Z",
       "status": "OK",
       "selected": "Actualités et fonctionnalités"
     },
     {
       "name": "Wazuh GitHub Releases",
       "url": "https://github.com/wazuh/wazuh/releases.atom",
-      "checked": "2026-12-08T18:26:31.621797Z",
+      "checked": "2026-12-09T11:22:23.248594Z",
       "status": "OK",
       "selected": "Versions et correctifs"
     },
     {
       "name": "CERT-FR – avis",
       "url": "https://www.cert.ssi.gouv.fr/avis/feed/",
-      "checked": "2026-12-08T18:26:31.621797Z",
+      "checked": "2026-12-09T11:22:23.248594Z",
       "status": "OK",
       "selected": "Avis liés à Wazuh"
     },
     {
       "name": "Wazuh GitHub Advisories",
       "url": "https://github.com/wazuh/wazuh/security/advisories",
-      "checked": "2026-12-08T18:26:31.621797Z",
+      "checked": "2026-12-09T11:22:23.248594Z",
       "status": "OK",
       "selected": "Vulnérabilités officielles"
     }
   ],
   "items": [
+    {
+      "title": "Out-of-bounds read and write in wazuh-syscheckd gen_diff_str() allows unprivileged local DoS of FIM",
+      "description": "### Summary Out-of-bounds read and write in wazuh-syscheckd gen_diff_str() (FIM report_changes) lets an unprivileged local user terminate the FIM daemon ### Details `gen_diff_str()` in the FIM (syscheck) `repor",
+      "source": "Wazuh GitHub Advisories",
+      "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-2j4r-mf29-x4h5",
+      "published": "2026-12-09T09:20:13Z",
+      "category": "security"
+    },
+    {
+      "title": "Path traversal in `UnmergeFiles()` — manager-pushed `merged.mg` can create/truncate files outside the shared-config directory on the agent",
+      "description": "## Summary `UnmergeFiles()` in `shared/file_op.c` unpacks the manager-pushed merged shared-config bundle (`merged.mg`) into per-file entries on the agent. For each entry it builds the output path from the entry",
+      "source": "Wazuh GitHub Advisories",
+      "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-rwwp-82gx-4x8v",
+      "published": "2026-12-09T09:20:11Z",
+      "category": "security"
+    },
+    {
+      "title": "Unauthenticated remote arbitrary file write via a syslog hostname in `analysisd` (`doDiff`)",
+      "description": "### Summary `wazuh-analysisd` builds the path of its `check_diff` bookkeeping file by interpolating the **syslog-supplied hostname** directly into a fixed-size buffer. The hostname character set permits `/` and",
+      "source": "Wazuh GitHub Advisories",
+      "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-prv5-356m-qgq3",
+      "published": "2026-12-09T09:20:10Z",
+      "category": "security"
+    },
+    {
+      "title": "Path traversal via agent name lets a non-administrative API account destroy /var/ossec/queue as root",
+      "description": "### Summary The guard added in 4.14.6 to fix CVE-2026-74038 is not applied on the path the REST API uses. An API account holding only the shipped `agents_admin` role can register an agent named `..` and delete ",
+      "source": "Wazuh GitHub Advisories",
+      "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-h457-3f3g-8f79",
+      "published": "2026-12-09T09:20:08Z",
+      "category": "security"
+    },
+    {
+      "title": "NULL pointer dereference in wazuh-db FIM `save2` handler crashes the manager (agent-triggerable DoS)",
+      "description": "## Summary An agent can crash the Wazuh manager's database daemon (`wazuh-db`) by sending a single file-integrity (FIM) synchronization message in which the `path` field is not a string. `wazuh-db` handles FIM ",
+      "source": "Wazuh GitHub Advisories",
+      "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-4v7x-g9q3-j6w2",
+      "published": "2026-12-09T09:20:06Z",
+      "category": "security"
+    },
+    {
+      "title": "Symlink following in wazuh-logcollector allows arbitrary file read as root and a silent log-collection outage",
+      "description": "### Summary An unprivileged local user who can write into a directory covered by a wildcard ` ` can plant a symlink that makes the root-privileged `wazuh-logcollector` read any root-readable file and forward it",
+      "source": "Wazuh GitHub Advisories",
+      "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-qj85-fhjg-c6jw",
+      "published": "2026-12-09T09:20:05Z",
+      "category": "security"
+    },
+    {
+      "title": "run_as regex DSL [2:-2] slice strips the $ anchor so role-mapping regexes match prefixes",
+      "description": "> Credit: **Wenhao Wu, Southeast University** # Wazuh API `run_as` regex rules drop the last pattern character (`$` anchors ignored) - Product: Wazuh manager API (RBAC / authorization context) - Repo: `wazuh/wa",
+      "source": "Wazuh GitHub Advisories",
+      "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-m5wc-q22r-hjpw",
+      "published": "2026-12-09T09:20:03Z",
+      "category": "security"
+    },
+    {
+      "title": "Unbounded request body buffering in WazuhAccessLoggerMiddleware lets a single unauthenticated request terminate wazuh-apid",
+      "description": "### Summary `WazuhAccessLoggerMiddleware` is registered above the routing and security layers and calls `await request.body()` unconditionally, reading the entire declared request body into memory before the re",
+      "source": "Wazuh GitHub Advisories",
+      "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-56q3-6xp9-9xh9",
+      "published": "2026-12-09T09:20:02Z",
+      "category": "security"
+    },
+    {
+      "title": "Truncated multigroup hash lets a scoped operator collide group selectors and deliver attacker-controlled agent.conf to agents outside their RBAC scope",
+      "description": "### Summary The multigroup directory name is the first 8 hex characters of the SHA-256 of an agent's ordered group selector (`WDB_GROUP_HASH_SIZE = 8`). Two distinct selectors whose hashes share that 32-bit pre",
+      "source": "Wazuh GitHub Advisories",
+      "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-25v3-mmc8-h5h8",
+      "published": "2026-12-09T09:20:00Z",
+      "category": "security"
+    },
+    {
+      "title": "Username enumeration vulnerability in Wazuh authentication",
+      "description": "Hi, We found a username enumeration vulnerability in Wazuh's API authentication. An upgraded installation can retain existing PBKDF2 password hashes, while a missing username is checked against a newly generate",
+      "source": "Wazuh GitHub Advisories",
+      "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-22xr-qj95-mv22",
+      "published": "2026-12-09T09:19:59Z",
+      "category": "security"
+    },
+    {
+      "title": "Config masking covers only 2 of 11 credential fields: AWS, Azure, GitHub, Slack and integration secrets returned in cleartext to read-only API roles",
+      "description": "### Summary `SENSITIVE_FIELD_PATHS` (`framework/wazuh/rbac/decorators.py:17`) is `(\"authd.pass\", \"cluster.key\")`. The `@mask_sensitive_config()` decorator masks only those two fields. Wazuh daemons serialise **",
+      "source": "Wazuh GitHub Advisories",
+      "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-v5cp-r8jf-4q6q",
+      "published": "2026-12-09T09:19:58Z",
+      "category": "security"
+    },
+    {
+      "title": "OS command injection in Wazuh rootcheck interface scan via an unquoted Linux interface name",
+      "description": "### Summary The Unix implementation of Wazuh rootcheck obtains network-interface names from SIOCGIFCONF, copies each name without validation, interpolates a promiscuous interface name into an ifconfig shell com",
+      "source": "Wazuh GitHub Advisories",
+      "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-5w4r-4xr4-wm73",
+      "published": "2026-12-09T09:19:56Z",
+      "category": "security"
+    },
+    {
+      "title": "Wazuh Manager — Incomplete Redaction in `mask_sensitive_config` Discloses `cluster.key` to Low-Privilege Users",
+      "description": "### Summary The `mask_sensitive_config` decorator (`framework/wazuh/rbac/decorators.py`, present in Wazuh Manager since v4.14.5) redacts sensitive configuration values by running a regular expression over the r",
+      "source": "Wazuh GitHub Advisories",
+      "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-p66p-rw6j-5h94",
+      "published": "2026-12-09T09:19:54Z",
+      "category": "security"
+    },
+    {
+      "title": "Symlink following in syscheck report_changes allows arbitrary file read as root and FIM outage",
+      "description": "### Summary An unprivileged local user who can write into a directory monitored with `report_changes=\"yes\"` can plant a symbolic link that causes the root-privileged Wazuh agent to read any file on the host and",
+      "source": "Wazuh GitHub Advisories",
+      "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-qprp-g2c6-fqhq",
+      "published": "2026-12-09T09:19:53Z",
+      "category": "security"
+    },
+    {
+      "title": "Authenticated Agent Can Cause Cumulative Memory Leak in Wazuh Manager via Repeated Keepalive Records",
+      "description": "# Summary A memory leak exists in `parse_agent_update_msg()` in `src/shared/remoted_op.c`. When processing newline-delimited agent information, each line containing the `\" - \"` separator causes a new `os_data` ",
+      "source": "Wazuh GitHub Advisories",
+      "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-4363-2pr9-r6r4",
+      "published": "2026-12-09T09:19:44Z",
+      "category": "security"
+    },
     {
       "title": "Wazuh v4.10.6 RC 1",
       "description": "What's Changed Bump version to 4.10.6 r41060 by @jotacarma90 in #39048 Backport fix for coverity findings in group validation paths to 4.10.6 by @rjcausarano in #39039 Migrate AWS Inspector wodle off the retire",
