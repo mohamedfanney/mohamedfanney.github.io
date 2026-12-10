@@ -1,37 +1,45 @@
 {
   "topic": "Wazuh SIEM/XDR",
-  "generated_at": "2026-12-10T03:01:34.770960Z",
+  "generated_at": "2026-12-10T22:44:55.542247Z",
   "sources": [
     {
       "name": "Blog officiel Wazuh",
       "url": "https://wazuh.com/feed/",
-      "checked": "2026-12-10T03:01:34.770960Z",
+      "checked": "2026-12-10T22:44:55.542247Z",
       "status": "OK",
       "selected": "Actualités et fonctionnalités"
     },
     {
       "name": "Wazuh GitHub Releases",
       "url": "https://github.com/wazuh/wazuh/releases.atom",
-      "checked": "2026-12-10T03:01:34.770960Z",
+      "checked": "2026-12-10T22:44:55.542247Z",
       "status": "OK",
       "selected": "Versions et correctifs"
     },
     {
       "name": "CERT-FR – avis",
       "url": "https://www.cert.ssi.gouv.fr/avis/feed/",
-      "checked": "2026-12-10T03:01:34.770960Z",
+      "checked": "2026-12-10T22:44:55.542247Z",
       "status": "OK",
       "selected": "Avis liés à Wazuh"
     },
     {
       "name": "Wazuh GitHub Advisories",
       "url": "https://github.com/wazuh/wazuh/security/advisories",
-      "checked": "2026-12-10T03:01:34.770960Z",
+      "checked": "2026-12-10T22:44:55.542247Z",
       "status": "OK",
       "selected": "Vulnérabilités officielles"
     }
   ],
   "items": [
+    {
+      "title": "Monitoring Kubernetes network traffic with Wazuh and Cilium",
+      "description": "Kubernetes is an open source platform that automates the deployment, scaling, and management of containerized applications across nodes in a cluster. These applications run in pods that communicate across nodes",
+      "source": "Blog officiel Wazuh",
+      "link": "https://wazuh.com/blog/monitoring-kubernetes-network-traffic-with-wazuh-and-cilium/",
+      "published": "2026-12-10T11:28:48Z",
+      "category": "feature"
+    },
     {
       "title": "Out-of-bounds read and write in wazuh-syscheckd gen_diff_str() allows unprivileged local DoS of FIM",
       "description": "### Summary Out-of-bounds read and write in wazuh-syscheckd gen_diff_str() (FIM report_changes) lets an unprivileged local user terminate the FIM daemon ### Details `gen_diff_str()` in the FIM (syscheck) `repor",
