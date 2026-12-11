@@ -1,37 +1,53 @@
 {
   "topic": "Wazuh SIEM/XDR",
-  "generated_at": "2026-12-10T22:44:55.542247Z",
+  "generated_at": "2026-12-11T15:06:15.833110Z",
   "sources": [
     {
       "name": "Blog officiel Wazuh",
       "url": "https://wazuh.com/feed/",
-      "checked": "2026-12-10T22:44:55.542247Z",
+      "checked": "2026-12-11T15:06:15.833110Z",
       "status": "OK",
       "selected": "Actualités et fonctionnalités"
     },
     {
       "name": "Wazuh GitHub Releases",
       "url": "https://github.com/wazuh/wazuh/releases.atom",
-      "checked": "2026-12-10T22:44:55.542247Z",
+      "checked": "2026-12-11T15:06:15.833110Z",
       "status": "OK",
       "selected": "Versions et correctifs"
     },
     {
       "name": "CERT-FR – avis",
       "url": "https://www.cert.ssi.gouv.fr/avis/feed/",
-      "checked": "2026-12-10T22:44:55.542247Z",
+      "checked": "2026-12-11T15:06:15.833110Z",
       "status": "OK",
       "selected": "Avis liés à Wazuh"
     },
     {
       "name": "Wazuh GitHub Advisories",
       "url": "https://github.com/wazuh/wazuh/security/advisories",
-      "checked": "2026-12-10T22:44:55.542247Z",
+      "checked": "2026-12-11T15:06:15.833110Z",
       "status": "OK",
       "selected": "Vulnérabilités officielles"
     }
   ],
   "items": [
+    {
+      "title": "Duplicate JSON identity members in the stateless event endpoint let an enrolled agent submit events under another agent's identity",
+      "description": "### Summary `validatePayloadIdentity()` in the stateless event endpoint resolves `/wazuh/agent/id` with a RapidJSON pointer, which returns the first member of that name. The payload is then forwarded unchanged,",
+      "source": "Wazuh GitHub Advisories",
+      "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-r3pp-6jmj-frmq",
+      "published": "2026-12-11T09:03:11Z",
+      "category": "security"
+    },
+    {
+      "title": "Unescaped Windows Event XML Data names can exhaust memory and crash Wazuh Engine",
+      "description": "## Summary Wazuh Engine treats the untrusted `Name` attribute of a Windows Event XML ` ` element as part of a RapidJSON Pointer instead of as one literal JSON member name. An all-decimal path token is interpret",
+      "source": "Wazuh GitHub Advisories",
+      "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-v4hr-x98m-576v",
+      "published": "2026-12-11T07:53:36Z",
+      "category": "security"
+    },
     {
       "title": "Monitoring Kubernetes network traffic with Wazuh and Cilium",
       "description": "Kubernetes is an open source platform that automates the deployment, scaling, and management of containerized applications across nodes in a cluster. These applications run in pods that communicate across nodes",
