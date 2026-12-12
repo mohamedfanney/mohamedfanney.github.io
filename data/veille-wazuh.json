@@ -1,37 +1,45 @@
 {
   "topic": "Wazuh SIEM/XDR",
-  "generated_at": "2026-12-11T15:06:15.833110Z",
+  "generated_at": "2026-12-12T09:34:52.362504Z",
   "sources": [
     {
       "name": "Blog officiel Wazuh",
       "url": "https://wazuh.com/feed/",
-      "checked": "2026-12-11T15:06:15.833110Z",
+      "checked": "2026-12-12T09:34:52.362504Z",
       "status": "OK",
       "selected": "Actualités et fonctionnalités"
     },
     {
       "name": "Wazuh GitHub Releases",
       "url": "https://github.com/wazuh/wazuh/releases.atom",
-      "checked": "2026-12-11T15:06:15.833110Z",
+      "checked": "2026-12-12T09:34:52.362504Z",
       "status": "OK",
       "selected": "Versions et correctifs"
     },
     {
       "name": "CERT-FR – avis",
       "url": "https://www.cert.ssi.gouv.fr/avis/feed/",
-      "checked": "2026-12-11T15:06:15.833110Z",
+      "checked": "2026-12-12T09:34:52.362504Z",
       "status": "OK",
       "selected": "Avis liés à Wazuh"
     },
     {
       "name": "Wazuh GitHub Advisories",
       "url": "https://github.com/wazuh/wazuh/security/advisories",
-      "checked": "2026-12-11T15:06:15.833110Z",
+      "checked": "2026-12-12T09:34:52.362504Z",
       "status": "OK",
       "selected": "Vulnérabilités officielles"
     }
   ],
   "items": [
+    {
+      "title": "v5.0.0-rc3",
+      "description": "[v5.0.0] Manager Added Issue Comment #37702 Added HTTPS communication between Wazuh agents and the manager: a new HTTPS transport, protocol, and control plane (connection, configuration, statistics, task dispat",
+      "source": "Wazuh GitHub Releases",
+      "link": "https://github.com/wazuh/wazuh/releases/tag/v5.0.0-rc3",
+      "published": "2026-12-11T17:21:31Z",
+      "category": "version"
+    },
     {
       "title": "Duplicate JSON identity members in the stateless event endpoint let an enrolled agent submit events under another agent's identity",
       "description": "### Summary `validatePayloadIdentity()` in the stateless event endpoint resolves `/wazuh/agent/id` with a RapidJSON pointer, which returns the first member of that name. The payload is then forwarded unchanged,",
@@ -182,14 +190,6 @@
       "source": "Wazuh GitHub Releases",
       "link": "https://github.com/wazuh/wazuh/releases/tag/v4.10.6-rc1",
       "published": "2026-12-04T16:26:48Z",
-      "category": "version"
-    },
-    {
-      "title": "v5.0.0-rc3",
-      "description": "[v5.0.0] Manager Added Issue Comment #37702 Added HTTPS communication between Wazuh agents and the manager: a new HTTPS transport, protocol, and control plane (connection, configuration, statistics, task dispat",
-      "source": "Wazuh GitHub Releases",
-      "link": "https://github.com/wazuh/wazuh/releases/tag/v5.0.0-rc3",
-      "published": "2026-12-04T09:48:58Z",
       "category": "version"
     },
     {
